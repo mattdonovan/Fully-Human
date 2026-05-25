@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf9;
+  --foreground: #18181b;
+  --rule: rgba(24, 24, 27, 0.08);
 }
 
 @theme inline {
@@ -10,17 +11,162 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-prose: var(--font-prose-stack, var(--font-geist-sans));
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c0c0d;
+    --foreground: #e7e7ea;
+    --rule: rgba(231, 231, 234, 0.1);
   }
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reference text rendered inside the editor as the grey scaffold. */
+.fh-ref {
+  color: rgba(24, 24, 27, 0.34);
+  transition: color 120ms ease-out;
+}
+.fh-ref::selection {
+  background: rgba(244, 63, 94, 0.18);
+  color: rgba(24, 24, 27, 0.6);
+}
+
+/* Editor typography. Tailwind v4 preflight strips list markers and most
+ * block defaults, so every element used by StarterKit is restored here. */
+.wb-prose {
+  font-family: var(--font-prose);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+.wb-prose > * + * {
+  margin-top: 1.1em;
+}
+.wb-prose p {
+  margin: 0;
+}
+.wb-prose h1,
+.wb-prose h2,
+.wb-prose h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+}
+.wb-prose h1 { font-size: 1.65em; }
+.wb-prose h2 { font-size: 1.32em; }
+.wb-prose h3 { font-size: 1.12em; }
+
+.wb-prose strong { font-weight: 600; }
+.wb-prose em { font-style: italic; }
+.wb-prose s { text-decoration: line-through; }
+.wb-prose u { text-decoration: underline; }
+
+.wb-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(24, 24, 27, 0.35);
+}
+
+.wb-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: rgba(24, 24, 27, 0.06);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.wb-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: rgba(24, 24, 27, 0.06);
+  padding: 0.9em 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+.wb-prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.wb-prose blockquote {
+  border-left: 2px solid var(--rule);
+  padding-left: 1em;
+  color: rgba(24, 24, 27, 0.7);
+  font-style: italic;
+  margin-left: 0;
+}
+
+.wb-prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2em 0;
+}
+
+.wb-prose ul,
+.wb-prose ol {
+  padding-left: 1.6em;
+  margin: 0;
+}
+.wb-prose ul { list-style: disc; }
+.wb-prose ol { list-style: decimal; }
+.wb-prose ul ul { list-style: circle; }
+.wb-prose ul ul ul { list-style: square; }
+.wb-prose ol ol { list-style: lower-alpha; }
+.wb-prose ol ol ol { list-style: lower-roman; }
+.wb-prose li {
+  margin: 0.25em 0;
+  padding-left: 0.25em;
+}
+.wb-prose li > p {
+  margin: 0;
+}
+.wb-prose li::marker {
+  color: rgba(24, 24, 27, 0.45);
+}
+
+/* Reference-marked list markers should match the grey text. */
+.wb-prose li:has(> p > .fh-ref:only-child)::marker,
+.wb-prose .fh-ref::marker {
+  color: rgba(24, 24, 27, 0.34);
+}
+
+/* Placeholder text from @tiptap/extension-placeholder */
+.wb-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: rgba(24, 24, 27, 0.35);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Subtle scrollbars on the main scroll surfaces. */
+main::-webkit-scrollbar,
+.fh-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+main::-webkit-scrollbar-thumb,
+.fh-scroll::-webkit-scrollbar-thumb {
+  background: rgba(24, 24, 27, 0.12);
+  border-radius: 3px;
+}
+main::-webkit-scrollbar-track,
+.fh-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
